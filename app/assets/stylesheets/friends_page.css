@@ -1,0 +1,145 @@
+.friends-container {
+  width: 40%;
+  margin: 30px auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.page-title {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* CARD */
+.card {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.card-title {
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* USER ROW */
+.user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f2f5;
+}
+
+.user-row:last-child {
+  border-bottom: none;
+}
+
+.user-name {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* BUTTONS */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.inline-form {
+  display: inline;
+}
+
+/* PRIMARY BUTTON (Follow / Accept) */
+.btn-primary {
+  background: #1877f2;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #166fe5;
+}
+
+/* SECONDARY BUTTON (Cancel) */
+.btn-secondary {
+  background: #f0f2f5;
+  color: #050505;
+}
+
+.btn-secondary:hover {
+  background: #e4e6eb;
+}
+
+/* DANGER BUTTON (Reject / Delete) */
+.btn-danger {
+  background: #e4e6eb;
+  color: #050505;
+}
+
+.btn-danger:hover {
+  background: #d8dadf;
+}
+
+/* USER INFO */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* LINK STYLE */
+.user-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* AVATAR CONTAINER */
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1877f2;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  overflow: hidden;
+}
+
+/* PROFILE IMAGE */
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* HOVER EFFECT */
+.user-link:hover .user-name {
+  text-decoration: underline;
+}
+
+.following-badge {
+  background: #e7f3ff;
+  color: #1877f2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}

@@ -1,0 +1,87 @@
+<div class="profile-page">
+  <div class="profile-card">
+    <% if @user == current_user %>
+      <div class="profile-menu-container">
+        <button class="profile-menu-btn" onclick="toggleProfileMenu()">⋮</button>
+        <div id="profileCardMenu" class="profile-dropdown">
+          <%= link_to "Edit", edit_user_path(@user) %>
+        </div>
+      </div>
+    <% end %>
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <% if @user == current_user %>
+          <%= form_with model: @user, url: user_path(@user), method: :patch, html: { multipart: true } do |f| %>
+            <label for="avatar-upload" class="avatar-label">
+              <% if @user.avatar.attached? %>
+                <%= image_tag @user.avatar, class: "avatar-img" %>
+              <% else %>
+                <span><%= @user.first_name&.first %></span>
+              <% end %>
+            </label>
+            <%= f.file_field :avatar, id: "avatar-upload", class: "hidden-input", onchange: "this.form.submit();" %>
+          <% end %>
+        <% else %>
+          <% if @user.avatar.attached? %>
+            <%= image_tag @user.avatar, class: "avatar-img" %>
+          <% else %>
+            <span><%= @user.first_name&.first %></span>
+          <% end %>
+        <% end %>
+      </div>
+      <div class="profile-info">
+        <h2><%= @user.first_name %> <%= @user.last_name %></h2>
+        <p class="username">@<%= @user.username %></p>
+        <% unless current_user == @user %>
+          <div class="profile-action">
+            <% follow = current_user.sent_follows.find_by(followed: @user) %>
+            <% if follow.nil? %>
+              <%= button_to "Follow", follows_path(followed_id: @user.id), method: :post, class: "btn btn-primary" %>
+            <% elsif follow.pending? %>
+              <%= button_to "Cancel Request", follow_path(follow), method: :delete, class: "btn btn-secondary" %>
+            <% elsif follow.accepted? %>
+              <% # OPTIONAL: check if mutual (friend) %>
+              <% reverse = current_user.received_follows.find_by(follower: @user, status: :accepted) %>
+              <% if reverse.present? %>
+                <span class="following-badge">Friends</span>
+              <% else %>
+                <span class="following-badge">Following</span>
+              <% end %>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div class="profile-details">
+      <p><strong>Email:</strong> <%= @user.email %></p>
+      <p><strong>Date of Birth:</strong> <%= @user.date_of_birth %></p>
+      <p><strong>Gender:</strong> <%= @user.gender %></p>
+    </div>
+  </div>
+  <!-- POSTS -->
+  <div class="profile-posts">
+    <h3>Posts</h3>
+    <% if @user.posts.any? %>
+      <% @user.posts.each do |post| %>
+        <div class="user-post-card">
+          <p><%= post.content %></p>
+        </div>
+      <% end %>
+    <% else %>
+      <p>No posts yet.....</p>
+    <% end %>
+  </div>
+</div>
+<script>
+  function toggleProfileMenu() {
+    const menu = document.getElementById("profileCardMenu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+  }
+
+  document.addEventListener("click", function(event) {
+    const menu = document.getElementById("profileCardMenu");
+    if (!event.target.closest(".profile-menu-container")) {
+      if(menu) menu.style.display = "none";
+    }
+  });
+</script>

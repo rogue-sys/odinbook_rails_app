@@ -1,0 +1,51 @@
+<div class="edit-profile-page">
+
+  <div class="edit-profile-card">
+    <h2>Edit Profile</h2>
+
+    <% if @user.errors.any? %>
+      <div class="error-box">
+        <ul>
+          <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_with model: @user, local: true do |f| %>
+
+      <div class="form-group">
+        <%= f.text_field :first_name, placeholder: "First Name", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.text_field :last_name, placeholder: "Last Name", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <%= f.date_select :date_of_birth, {}, { class: "input-field" } %>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label><br>
+        <%= f.radio_button :gender, "Male" %> Male
+        <%= f.radio_button :gender, "Female" %> Female
+        <%= f.radio_button :gender, "Other" %> Other
+      </div>
+
+      <div class="form-group">
+        <label>Profile Image</label>
+        <%= f.file_field :avatar %>
+      </div>
+
+      <div class="form-group">
+        <%= f.submit "Update Profile", class: "update-btn" %>
+      </div>
+
+    <% end %>
+
+  </div>
+
+</div>

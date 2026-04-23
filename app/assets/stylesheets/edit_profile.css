@@ -1,0 +1,44 @@
+.edit-profile-page {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.edit-profile-card {
+  background: white;
+  padding: 25px;
+  width: 400px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.form-group {
+  margin-top: 15px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.update-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1877f2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.update-btn:hover {
+  background: #166fe5;
+}
+
+.error-box {
+  background: #ffe6e6;
+  padding: 10px;
+  border-radius: 6px;
+}

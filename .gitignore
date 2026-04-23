@@ -1,0 +1,43 @@
+.bundle
+
+# ENV
+.env*
+
+# Logs & temp
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Storage
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+/public/assets
+
+# Credentials
+/config/*.key
+
+# Node
+node_modules/
+
+# DB
+*.sqlite3
+*.sqlite3-journal
+
+# System
+.DS_Store
+
+# Logs (JS tools)
+yarn-error.log
+npm-debug.log*
+
+# Coverage
+coverage/

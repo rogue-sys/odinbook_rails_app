@@ -1,0 +1,57 @@
+<div class="signup-page">
+
+  <div class="signup-card">
+    <h2 class="signup-title">Create a new account</h2>
+
+    <% if resource.errors.any? %>
+      <div class="error-box">
+        <h4><%= pluralize(resource.errors.count, "error") %> prevented signup:</h4>
+        <ul>
+          <% resource.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+
+      <div class="name-row">
+        <%= f.text_field :first_name, placeholder: "First Name", class: "input-field" %>
+        <%= f.text_field :last_name, placeholder: "Last Name", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <%= f.date_select :date_of_birth, {}, { class: "input-field dob-select" } %>
+      </div>
+
+      <div class="form-group">
+        <label>Gender</label>
+        <div class="gender-group">
+          <label><%= f.radio_button :gender, "Male" %> Male</label>
+          <label><%= f.radio_button :gender, "Female" %> Female</label>
+          <label><%= f.radio_button :gender, "Other" %> Other</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <%= f.email_field :email, placeholder: "Email address", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.password_field :password, placeholder: "Password", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.password_field :password_confirmation, placeholder: "Confirm Password", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.submit "Sign Up", class: "signup-btn" %>
+      </div>
+
+    <% end %>
+  </div>
+
+</div>

@@ -1,0 +1,45 @@
+<div class="login-page">
+
+  <div class="login-card">
+    <h2 class="login-title">Log in to Odin Book</h2>
+
+    <% if resource.errors.any? %>
+      <div class="error-box">
+        <ul>
+          <% resource.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+
+      <div class="form-group">
+        <%= f.email_field :email, placeholder: "Email address", class: "input-field" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.password_field :password, placeholder: "Password", class: "input-field" %>
+      </div>
+
+      <% if devise_mapping.rememberable? %>
+        <div class="remember-row">
+          <%= f.check_box :remember_me %>
+          <%= f.label :remember_me %>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= f.submit "Log In", class: "login-btn" %>
+      </div>
+
+    <% end %>
+
+    <div class="login-links">
+      <%= render "devise/shared/links" %>
+    </div>
+
+  </div>
+
+</div>

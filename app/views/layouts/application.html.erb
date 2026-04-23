@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Odinbook" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body class="app-body">
+    <% if user_signed_in? %>
+      <nav class="navbar">
+        <!-- LOGO -->
+        <%= link_to "OdinBook", root_path, class: "logo" %>
+        <!-- RIGHT SIDE -->
+        <div class="nav-right">
+          <%= link_to "Home", root_path, class: "nav-link" %>
+          <%= link_to "Feed", posts_path, class: "nav-link" %>
+          <%= link_to "Friends", users_path, class: "nav-link" %>
+          <!-- PROFILE -->
+          <div class="profile-wrapper">
+            <div onclick="toggleMenu()" class="profile-trigger">
+              <% if current_user.avatar.attached? %>
+                <%= image_tag current_user.avatar, class: "nav-avatar-img" %>
+              <% else %>
+                <%= current_user.first_name.first.upcase %>
+              <% end %>
+            </div>
+            <div id="profileMenu" class="profile-menu">
+              <%= link_to "Profile", user_path(current_user), class: "profile-item" %>
+              <%= button_to "Logout",
+                  destroy_user_session_path,
+                  method: :delete,
+                  form: { data: { turbo_confirm: "Are you sure you want to logout?" } },
+                  class: "logout-btn" %>
+            </div>
+          </div>
+        </div>
+      </nav>
+    <% end %>
+    <div class="main-container">
+      <%= yield %>
+    </div>
+  </body>
+</html>

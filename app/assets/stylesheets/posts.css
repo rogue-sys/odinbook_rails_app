@@ -1,0 +1,206 @@
+/* Feed container */
+.feed-container {
+  width: 60%;
+  margin: auto;
+}
+
+/* Create post */
+.create-post-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.post-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.post-btn {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: #1877f2;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Post card */
+.post-card {
+  background: white;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* HEADER */
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* LEFT SIDE */
+.post-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* PROFILE PIC */
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ccc;
+}
+
+/* USER INFO */
+.post-user-info strong {
+  display: block;
+}
+
+.post-user-info a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.username {
+  color: gray;
+  font-size: 12px;
+}
+
+.post-time {
+  font-size: 12px;
+  color: #777;
+}
+
+/* DROPDOWN */
+.dropdown {
+  position: relative;
+}
+
+/* KEBAB BUTTON */
+.kebab-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.kebab-btn:hover {
+  background: #f0f2f5;
+  border-radius: 50%;
+}
+
+/* SMALL KEBAB (comments) */
+.kebab-btn.small {
+  font-size: 16px;
+}
+
+/* DROPDOWN MENU */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 35px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  min-width: 140px;
+  z-index: 999;
+}
+
+/* ACTIVE STATE */
+.dropdown-menu.active {
+  display: block;
+}
+
+/* MENU ITEM */
+.dropdown-item {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: black;
+  font-size: 14px;
+}
+
+.dropdown-item:hover {
+  background: #f0f2f5;
+}
+
+/* DELETE STYLE */
+.dropdown-item.danger {
+  color: red;
+}
+
+/* CONTENT */
+.post-content {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+/* FOOTER */
+.post-actions {
+  display: flex;
+  gap: 20px;
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.liked {
+  color: red;
+}
+
+/* COMMENTS */
+.comments-section {
+  margin-top: 10px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+}
+
+.comment {
+  background: #f0f2f5;
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+/* COMMENT HEADER */
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* COMMENT INPUT */
+.comment-input {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.hidden {
+  display: none;
+}

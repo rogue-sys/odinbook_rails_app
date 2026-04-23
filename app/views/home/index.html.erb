@@ -1,0 +1,93 @@
+<div class="feed-container">
+  <!-- CREATE POST -->
+  <div class="create-post-card">
+    <h3>Create Post</h3>
+    <%= form_with model: Post.new, url: posts_path do |f| %>
+      <%= f.text_area :content, placeholder: "What's on your mind?", class: "post-input" %>
+      <%= f.submit "Post", class: "post-btn" %>
+    <% end %>
+  </div>
+  <% @posts.each do |post| %>
+    <div class="post-card">
+      <!-- HEADER -->
+      <div class="post-header">
+        <div class="post-left">
+          <% if post.user.avatar.attached? %>
+            <%= image_tag post.user.avatar, class: "profile-pic" %>
+          <% else %>
+            <div class="profile-pic"></div>
+          <% end %>
+          <div class="post-user-info">
+            <strong>
+              <%= link_to "#{post.user.first_name} #{post.user.last_name}", user_path(post.user) %>
+            </strong>
+            <span class="username">@<%= post.user.username %></span>
+            <div class="post-time"><%= time_ago_in_words(post.created_at) %> ago</div>
+          </div>
+        </div>
+        <!-- ONLY ONE KEBAB -->
+        <% if post.user == current_user %>
+          <div class="dropdown">
+            <button class="kebab-btn" data-post-id="<%= post.id %>">⋮</button>
+            <div class="dropdown-menu" id="dropdown-<%= post.id %>">
+              <%= link_to "Delete Post",
+                  post_path(post),
+                  data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+                  class: "dropdown-item danger" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+      <!-- CONTENT -->
+      <div class="post-content">
+        <p><%= simple_format(post.content) %></p>
+      </div>
+      <!-- FOOTER -->
+      <div class="post-footer">
+        <div class="post-actions">
+          <% like = post.likes.find_by(user: current_user) %>
+          <div class="action-item">
+            <% if like %>
+              <%= button_to "❤️ Unlike", like_path(like), method: :delete, class: "action-btn liked" %>
+            <% else %>
+              <%= button_to "🤍 Like", likes_path(post_id: post.id), method: :post, class: "action-btn" %>
+            <% end %>
+            <span><%= post.likes.count %></span>
+          </div>
+          <div class="action-item">
+            <button type="button" class="action-btn toggle-comments" data-post-id="<%= post.id %>">
+              💬 Comment
+            </button>
+            <span><%= post.comments.count %></span>
+          </div>
+        </div>
+      </div>
+      <!-- COMMENTS -->
+      <div class="comments-section" id="comments-<%= post.id %>" style="display:none;">
+        <% post.comments.each do |comment| %>
+          <div class="comment">
+            <div class="comment-header">
+              <strong><%= comment.user.username %></strong>
+              <% if comment.user == current_user %>
+                <div class="dropdown small">
+                  <button class="kebab-btn small" data-comment-id="<%= comment.id %>">⋮</button>
+                  <div class="dropdown-menu" id="comment-dropdown-<%= comment.id %>">
+                    <%= link_to "Delete",
+                        comment_path(comment),
+                        data: { turbo_method: :delete, turbo_confirm: "Delete this comment?" },
+                        class: "dropdown-item danger" %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+            <p><%= comment.content %></p>
+          </div>
+        <% end %>
+        <%= form_with model: Comment.new, url: comments_path, local: true do |f| %>
+          <%= hidden_field_tag :post_id, post.id %>
+          <%= f.text_field :content, placeholder: "Write a comment...", class: "comment-input" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,17 @@
+/*
+ *= require_self
+ *= require layout
+ *= require signup
+ *= require login
+ *= require user_profile
+ *= require edit_profile
+ *= require posts
+ *= require friends_page\
+*/
+
+/* Global body styling */
+.app-body {
+  margin: 0;
+  background: #f0f2f5;
+  font-family: 'Inter', sans-serif;
+}

@@ -1,0 +1,92 @@
+<div class="friends-container">
+  <h1 class="page-title">Friends</h1>
+  <!-- FRIENDS -->
+  <div class="card">
+    <h3 class="card-title">Your Friends</h3>
+    <% if @friends.any? %>
+      <% @friends.each do |user| %>
+        <div class="user-row">
+          <div class="user-info">
+            <%= link_to user_path(user), class: "user-link" do %>
+              <div class="avatar">
+                <% if user.avatar.attached? %>
+                  <%= image_tag user.avatar, class: "avatar-img" %>
+                <% else %>
+                  <%= user.first_name.first.upcase %>
+                <% end %>
+              </div>
+              <span class="user-name">
+                <%= "#{user.first_name} #{user.last_name}" %>
+              </span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="empty-text">No friends yet</p>
+    <% end %>
+  </div>
+  <!-- REQUESTS -->
+  <div class="card">
+    <h3 class="card-title">Follow Requests</h3>
+    <% if @requests.any? %>
+      <% @requests.each do |follow| %>
+        <% user = follow.follower %>
+        <div class="user-row">
+          <div class="user-info">
+            <%= link_to user_path(user), class: "user-link" do %>
+              <div class="avatar">
+                <% if user.avatar.attached? %>
+                  <%= image_tag user.avatar, class: "avatar-img" %>
+                <% else %>
+                  <%= user.first_name.first.upcase %>
+                <% end %>
+              </div>
+              <span class="user-name">
+                <%= "#{user.first_name} #{user.last_name}" %>
+              </span>
+            <% end %>
+          </div>
+          <div class="actions">
+            <%= button_to "Accept", follow_path(follow), method: :patch, class: "btn btn-primary" %>
+            <%= button_to "Reject", follow_path(follow), method: :delete, class: "btn btn-danger" %>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="empty-text">No requests</p>
+    <% end %>
+  </div>
+  <!-- SUGGESTIONS -->
+  <div class="card">
+    <h3 class="card-title">Suggested Users</h3>
+    <% @suggested_users.each do |user| %>
+      <div class="user-row">
+        <div class="user-info">
+          <%= link_to user_path(user), class: "user-link" do %>
+            <div class="avatar">
+              <% if user.avatar.attached? %>
+                <%= image_tag user.avatar, class: "avatar-img" %>
+              <% else %>
+                <%= user.first_name.first.upcase %>
+              <% end %>
+            </div>
+            <span class="user-name">
+              <%= "#{user.first_name} #{user.last_name}" %>
+            </span>
+          <% end %>
+        </div>
+        <div class="actions">
+          <% follow = current_user.sent_follows.find_by(followed: user) %>
+          <% if follow.nil? %>
+            <%= button_to "Follow", follows_path(followed_id: user.id), method: :post, class: "btn btn-primary" %>
+          <% elsif follow.pending? %>
+            <%= button_to "Cancel", follow_path(follow), method: :delete, class: "btn btn-secondary" %>
+          <% elsif follow.accepted? %>
+            <span class="following-badge">Following</span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
